@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merch 3D Studio — Lanyard &amp; T-Shirt Mockup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Mockup controls">
+      <header class="sidebar-header">
+        <div>
+          <h1 class="brand-title">Merch 3D Studio</h1>
+          <p class="brand-subtitle" id="brand-subtitle">Blender GLB · Reversible</p>
+        </div>
+        <span class="spec-badge" id="spec-badge">32.0" × 0.75"</span>
+      </header>
+
+      <!-- Product Mode Switcher: Lanyard vs T-Shirt -->
+      <div class="product-bar">
+        <div class="segmented" style="margin-bottom: 0;" role="group" aria-label="Product mockup type">
+          <button type="button" class="seg-btn is-active" data-product="lanyard">Lanyard</button>
+          <button type="button" class="seg-btn" data-product="tshirt">T-Shirt</button>
+        </div>
+      </div>
+
+      <nav class="studio-tabs" role="tablist" aria-label="Studio sections">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="artwork">Artwork</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="studio">Studio &amp; Look</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="backdrop">Backdrop</button>
+      </nav>
+
+      <div class="sidebar-scroll">
+        <!-- TAB 1: ARTWORK -->
+        <div class="tab-panel is-active" id="tab-artwork" role="tabpanel">
+          <!-- LANYARD ARTWORK CONTROLS -->
+          <div id="lanyard-artwork-panel">
+            <section class="panel-section">
+              <h2 class="section-heading">
+                <span id="strap-section-title">Main Strap (32" × 3/4")</span>
+                <span class="section-hint" id="strap-ratio-hint">42.67:1</span>
+              </h2>
+
+              <div class="segmented" style="grid-template-columns: repeat(4, 1fr);" role="group" aria-label="Standard lanyard width">
+                <button type="button" class="seg-btn" data-lanyard-width="050">1/2"</button>
+                <button type="button" class="seg-btn" data-lanyard-width="0625">5/8"</button>
+                <button type="button" class="seg-btn is-active" data-lanyard-width="075">3/4"</button>
+                <button type="button" class="seg-btn" data-lanyard-width="100">1"</button>
+              </div>
+
+              <div class="upload-grid">
+                <div class="upload-card" id="front-dropzone">
+                  <div class="upload-card-top">
+                    <span class="upload-label">Front Side</span>
+                    <div class="upload-actions">
+                      <button type="button" class="btn btn-sm" id="front-orient" title="Toggle Front Side orientation: Outward vs Inward">Outward</button>
+                      <label class="btn btn-sm" for="front-file">Upload</label>
+                      <button type="button" class="btn btn-sm" id="front-reset">Sample</button>
+                    </div>
+                  </div>
+                  <input class="file-input-hidden" type="file" id="front-file" accept="image/*">
+                  <img class="upload-preview" id="front-preview" alt="Front lanyard strap preview">
+                  <div class="upload-meta">
+                    <span id="front-meta">Sample 3200 × 75 px</span>
+                    <span>Side A</span>
+                  </div>
+                </div>
+
+                <div class="upload-card" id="back-dropzone">
+                  <div class="upload-card-top">
+                    <span class="upload-label">Back Side (Reversible)</span>
+                    <div class="upload-actions">
+                      <button type="button" class="btn btn-sm" id="back-orient" title="Toggle Back Side orientation: Outward vs Inward">Outward</button>
+                      <label class="btn btn-sm" for="back-file">Upload</label>
+                      <button type="button" class="btn btn-sm" id="back-reset">Sample</button>
+                    </div>
+                  </div>
+                  <input class="file-input-hidden" type="file" id="back-file" accept="image/*">
+                  <img class="upload-preview" id="back-preview" alt="Back lanyard strap preview">
+                  <div class="upload-meta">
+                    <span id="back-meta">Sample 3200 × 75 px</span>
+                    <span>Side B</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn" id="swap-sides" style="width: 100%; margin-top: 9px;">
+                Swap Front ⇄ Back Design
+              </button>
+
+              <label class="checkbox-row" style="margin-top: 6px;">
+                <span>Mirror Front onto Back</span>
+                <input type="checkbox" id="mirror-back">
+              </label>
+            </section>
+
+            <section class="panel-section">
+              <h2 class="section-heading">
+                Bottom Dropper (Below Buckle)
+                <span class="section-hint">Wrap / Split</span>
+              </h2>
+
+              <div class="segmented" role="group" aria-label="Bottom dropper upload mode">
+                <button type="button" class="seg-btn is-active" id="mode-dropper-continuous" data-dropper-mode="continuous">Continuous Wrap</button>
+                <button type="button" class="seg-btn" id="mode-dropper-separate" data-dropper-mode="separate">Separate Front &amp; Back</button>
+              </div>
+
+              <div id="dropper-continuous-panel">
+                <div class="upload-card" id="bottom-dropzone">
+                  <div class="upload-card-top">
+                    <span class="upload-label">Continuous Strip</span>
+                    <div class="upload-actions">
+                      <button type="button" class="btn btn-sm" id="bottom-rotate" title="Rotate dropper artwork 90°">Rot 0°</button>
+                      <label class="btn btn-sm" for="bottom-file">Upload</label>
+                      <button type="button" class="btn btn-sm" id="bottom-reset">Sample</button>
+                    </div>
+                  </div>
+                  <input class="file-input-hidden" type="file" id="bottom-file" accept="image/*">
+                  <img class="upload-preview" id="bottom-preview" alt="Continuous bottom dropper preview" style="object-fit: contain;">
+                  <div class="upload-meta">
+                    <span id="bottom-meta">Sample 150 × 600 px</span>
+                    <span>Front → Fold → Back</span>
+                  </div>
+                </div>
+                <p class="helper-note">First half wraps the front down to the D-ring; second half continues up the back.</p>
+              </div>
+
+              <div id="dropper-separate-panel" class="is-hidden">
+                <div class="upload-grid">
+                  <div class="upload-card" id="bottom-front-dropzone">
+                    <div class="upload-card-top">
+                      <span class="upload-label">Dropper Front</span>
+                      <div class="upload-actions">
+                        <button type="button" class="btn btn-sm" id="bottom-front-rotate">Rot 0°</button>
+                        <label class="btn btn-sm" for="bottom-front-file">Upload</label>
+                        <button type="button" class="btn btn-sm" id="bottom-front-reset">Sample</button>
+                      </div>
+                    </div>
+                    <input class="file-input-hidden" type="file" id="bottom-front-file" accept="image/*">
+                    <img class="upload-preview" id="bottom-front-preview" alt="Dropper front preview" style="object-fit: contain;">
+                    <div class="upload-meta">
+                      <span id="bottom-front-meta">Sample 150 × 300 px</span>
+                      <span>Front</span>
+                    </div>
+                  </div>
+
+                  <div class="upload-card" id="bottom-back-dropzone">
+                    <div class="upload-card-top">
+                      <span class="upload-label">Dropper Back</span>
+                      <div class="upload-actions">
+                        <button type="button" class="btn btn-sm" id="bottom-back-rotate">Rot 0°</button>
+                        <label class="btn btn-sm" for="bottom-back-file">Upload</label>
+                        <button type="button" class="btn btn-sm" id="bottom-back-reset">Sample</button>
+                      </div>
+                    </div>
+                    <input class="file-input-hidden" type="file" id="bottom-back-file" accept="image/*">
+                    <img class="upload-preview" id="bottom-back-preview" alt="Dropper back preview" style="object-fit: contain;">
+                    <div class="upload-meta">
+                      <span id="bottom-back-meta">Sample 150 × 300 px</span>
+                      <span>Back</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn" id="swap-dropper-sides" style="width: 100%; margin-top: 8px;">
+                  Swap Dropper Front ⇄ Back
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- T-SHIRT ARTWORK CONTROLS -->
+          <div id="tshirt-artwork-panel" class="is-hidden">
+            <section class="panel-section">
+              <h2 class="section-heading">
+                Shirt Fabric Color
+                <span class="section-hint">Cotton Jersey</span>
+              </h2>
+              <div class="color-picker-row">
+                <input type="color" id="shirt-color" value="#151922" aria-label="T-shirt base color">
+                <span class="hex-readout" id="shirt-hex">#151922</span>
+              </div>
+              <div class="swatch-grid" aria-label="Quick shirt colors">
+                <button type="button" class="swatch-btn shirt-swatch" data-shirt-color="#151922" style="background:#151922" title="Jet Black"></button>
+                <button type="button" class="swatch-btn shirt-swatch" data-shirt-color="#f2f4f7" style="background:#f2f4f7" title="Crisp White"></button>
+                <button type="button" class="swatch-btn shirt-swatch" data-shirt-color="#0f2544" style="background:#0f2544" title="BulSU Navy"></button>
+                <button type="button" class="swatch-btn shirt-swatch" data-shirt-color="#e8e1d5" style="background:#e8e1d5" title="Vintage Cream"></button>
+                <button type="button" class="swatch-btn shirt-swatch" data-shirt-color="#2c333f" style="background:#2c333f" title="Washed Charcoal"></button>
+                <button type="button" class="swatch-btn shirt-swatch" data-shirt-color="#6b1d28" style="background:#6b1d28" title="Maroon"></button>
+              </div>
+            </section>
+
+            <section class="panel-section">
+              <h2 class="section-heading">
+                Front Print
+                <span class="section-hint">PNG / JPG</span>
+              </h2>
+              <div class="upload-card" id="shirt-front-dropzone" style="margin-bottom: 10px;">
+                <div class="upload-card-top">
+                  <span class="upload-label">Front Graphic</span>
+                  <div class="upload-actions">
+                    <label class="btn btn-sm" for="shirt-front-file">Upload</label>
+                    <button type="button" class="btn btn-sm" id="shirt-front-clear">Clear</button>
+                    <button type="button" class="btn btn-sm" id="shirt-front-reset">Sample</button>
+                  </div>
+                </div>
+                <input class="file-input-hidden" type="file" id="shirt-front-file" accept="image/*">
+                <img class="upload-preview" id="shirt-front-preview" alt="Shirt front print preview" style="object-fit: contain; height: 40px;">
+                <div class="upload-meta">
+                  <span id="shirt-front-meta">Sample Crest</span>
+                  <span>Chest</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="shirt-front-scale">
+                  <span>Front Print Size</span>
+                  <span class="field-value" id="shirt-front-scale-val">46%</span>
+                </label>
+                <input type="range" id="shirt-front-scale" min="10" max="100" step="1" value="46">
+              </div>
+              <div class="field">
+                <label class="field-label" for="shirt-front-y">
+                  <span>Vertical Position (Y)</span>
+                  <span class="field-value" id="shirt-front-y-val">36%</span>
+                </label>
+                <input type="range" id="shirt-front-y" min="15" max="80" step="1" value="36">
+              </div>
+              <div class="field">
+                <label class="field-label" for="shirt-front-x">
+                  <span>Horizontal Position (X)</span>
+                  <span class="field-value" id="shirt-front-x-val">50%</span>
+                </label>
+                <input type="range" id="shirt-front-x" min="20" max="80" step="1" value="50">
+              </div>
+            </section>
+
+            <section class="panel-section">
+              <h2 class="section-heading">
+                Back Print
+                <span class="section-hint">PNG / JPG</span>
+              </h2>
+              <div class="upload-card" id="shirt-back-dropzone" style="margin-bottom: 10px;">
+                <div class="upload-card-top">
+                  <span class="upload-label">Back Graphic</span>
+                  <div class="upload-actions">
+                    <label class="btn btn-sm" for="shirt-back-file">Upload</label>
+                    <button type="button" class="btn btn-sm" id="shirt-back-clear">Clear</button>
+                    <button type="button" class="btn btn-sm" id="shirt-back-reset">Sample</button>
+                  </div>
+                </div>
+                <input class="file-input-hidden" type="file" id="shirt-back-file" accept="image/*">
+                <img class="upload-preview" id="shirt-back-preview" alt="Shirt back print preview" style="object-fit: contain; height: 40px;">
+                <div class="upload-meta">
+                  <span id="shirt-back-meta">Sample Back Print</span>
+                  <span>Back</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="shirt-back-scale">
+                  <span>Back Print Size</span>
+                  <span class="field-value" id="shirt-back-scale-val">58%</span>
+                </label>
+                <input type="range" id="shirt-back-scale" min="10" max="100" step="1" value="58">
+              </div>
+              <div class="field">
+                <label class="field-label" for="shirt-back-y">
+                  <span>Vertical Position (Y)</span>
+                  <span class="field-value" id="shirt-back-y-val">38%</span>
+                </label>
+                <input type="range" id="shirt-back-y" min="15" max="80" step="1" value="38">
+              </div>
+              <div class="field">
+                <label class="field-label" for="shirt-back-x">
+                  <span>Horizontal Position (X)</span>
+                  <span class="field-value" id="shirt-back-x-val">50%</span>
+                </label>
+                <input type="range" id="shirt-back-x" min="20" max="80" step="1" value="50">
+              </div>
+
+              <button type="button" class="btn" id="swap-shirt-sides" style="width: 100%; margin-top: 8px;">
+                Swap Front ⇄ Back Print
+              </button>
+            </section>
+          </div>
+
+          <section class="panel-section">
+            <h2 class="section-heading">
+              3D Model (.GLB)
+              <span class="section-hint" id="glb-source-hint">Blender 5.2</span>
+            </h2>
+            <div class="upload-card" id="glb-dropzone">
+              <div class="upload-card-top" style="margin-bottom: 0;">
+                <span class="upload-label" id="glb-name">lanyard_32x075.glb</span>
+                <div class="upload-actions">
+                  <label class="btn btn-sm" for="glb-file">Swap GLB</label>
+                  <button type="button" class="btn btn-sm" id="glb-reset">Default</button>
+                </div>
+              </div>
+              <input class="file-input-hidden" type="file" id="glb-file" accept=".glb,.gltf">
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: STUDIO & LOOK -->
+        <div class="tab-panel" id="tab-studio" role="tabpanel">
+          <section class="panel-section">
+            <h2 class="section-heading">
+              Studio Lighting Presets
+              <span class="section-hint">PBR</span>
+            </h2>
+            <div class="preset-grid" id="light-preset-grid">
+              <button type="button" class="preset-pill is-active" data-light="softbox">Softbox Studio</button>
+              <button type="button" class="preset-pill" data-light="dramatic">Dramatic Rim</button>
+              <button type="button" class="preset-pill" data-light="daylight">Golden Daylight</button>
+              <button type="button" class="preset-pill" data-light="cyber">Neon Cyber</button>
+              <button type="button" class="preset-pill" data-light="flat" style="grid-column: span 2;">Flat / Even (Color Check)</button>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="light-intensity">
+                <span>Exposure / Brightness</span>
+                <span class="field-value" id="light-intensity-val">1.05</span>
+              </label>
+              <input type="range" id="light-intensity" min="0.6" max="1.8" step="0.05" value="1.05">
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <h2 class="section-heading">Model Pose &amp; Material</h2>
+            <div class="field">
+              <label class="field-label" for="model-tilt">
+                <span>Model Tilt / Angle</span>
+                <span class="field-value" id="model-tilt-val">0°</span>
+              </label>
+              <input type="range" id="model-tilt" min="-45" max="45" step="1" value="0">
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="fabric-roughness">
+                <span>Fabric Matte / Sheen</span>
+                <span class="field-value" id="fabric-roughness-val">0.62</span>
+              </label>
+              <input type="range" id="fabric-roughness" min="0.2" max="0.95" step="0.01" value="0.62">
+            </div>
+          </section>
+
+          <!-- Lanyard Hardware Section -->
+          <section class="panel-section" id="lanyard-hardware-panel">
+            <h2 class="section-heading">Hardware</h2>
+            <label class="checkbox-row">
+              <span>Side-Release Buckle</span>
+              <input type="checkbox" id="show-buckle" checked>
+            </label>
+            <label class="checkbox-row">
+              <span>Metal Swivel Clasp</span>
+              <input type="checkbox" id="show-clasp" checked>
+            </label>
+            <div class="field" style="margin-top: 8px;">
+              <label class="field-label" for="buckle-color">Buckle Finish</label>
+              <select id="buckle-color">
+                <option value="#0d0f13" selected>Matte Black</option>
+                <option value="#10254a">Navy Blue</option>
+                <option value="#e6e9ef">Arctic White</option>
+                <option value="#4b5260">Gunmetal Grey</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- T-Shirt Trim / Collar / Sleeves Section -->
+          <section class="panel-section is-hidden" id="tshirt-trim-panel">
+            <h2 class="section-heading">Shirt Trim &amp; Sleeves</h2>
+            <label class="checkbox-row">
+              <span>Match Sleeves &amp; Collar to Body</span>
+              <input type="checkbox" id="shirt-match-trim" checked>
+            </label>
+            <div id="shirt-custom-trim" class="is-hidden" style="margin-top: 8px;">
+              <div class="field">
+                <label class="field-label" for="shirt-sleeve-color">Sleeves Color</label>
+                <input type="color" id="shirt-sleeve-color" value="#0f2544">
+              </div>
+              <div class="field">
+                <label class="field-label" for="shirt-collar-color">Collar Ribbing Color</label>
+                <input type="color" id="shirt-collar-color" value="#0f2544">
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: BACKDROP -->
+        <div class="tab-panel" id="tab-backdrop" role="tabpanel">
+          <section class="panel-section">
+            <h2 class="section-heading">Background Color</h2>
+            <div class="color-picker-row">
+              <input type="color" id="bg-color" value="#0e1726" aria-label="Background color">
+              <span class="hex-readout" id="bg-hex">#0E1726</span>
+            </div>
+
+            <div class="swatch-grid" aria-label="Quick background colors">
+              <button type="button" class="swatch-btn" data-color="#0e1726" style="background:#0e1726" title="Midnight Tech"></button>
+              <button type="button" class="swatch-btn" data-color="#0a1f1c" style="background:#0a1f1c" title="Matrix Emerald"></button>
+              <button type="button" class="swatch-btn" data-color="#2a0f18" style="background:#2a0f18" title="Crimson Studio"></button>
+              <button type="button" class="swatch-btn" data-color="#191b22" style="background:#191b22" title="Carbon Slate"></button>
+              <button type="button" class="swatch-btn" data-color="#d9dde6" style="background:#d9dde6" title="Studio Mist"></button>
+              <button type="button" class="swatch-btn" data-color="#f2efe9" style="background:#f2efe9" title="Warm Paper"></button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <h2 class="section-heading">Dither Tech Effect</h2>
+            <div class="preset-grid" id="dither-mode-grid">
+              <button type="button" class="preset-pill is-active" data-dither="1">Bayer 8×8 Matrix</button>
+              <button type="button" class="preset-pill" data-dither="2">Halftone Dots</button>
+              <button type="button" class="preset-pill" data-dither="3">CRT Scanline</button>
+              <button type="button" class="preset-pill" data-dither="0">Solid Vignette</button>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="dither-scale">
+                <span>Dither Pixel Scale</span>
+                <span class="field-value" id="dither-scale-val">3.0×</span>
+              </label>
+              <input type="range" id="dither-scale" min="1" max="8" step="0.5" value="3">
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="dither-strength">
+                <span>Dither Contrast</span>
+                <span class="field-value" id="dither-strength-val">0.42</span>
+              </label>
+              <input type="range" id="dither-strength" min="0" max="1" step="0.02" value="0.42">
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <main class="viewport-wrap">
+      <canvas id="three-canvas"></canvas>
+
+      <div class="viewport-hud-top">
+        <div class="hud-group">
+          <button type="button" class="btn btn-sm" id="toggle-sidebar" title="Toggle sidebar panel">Hide Panel</button>
+          <button type="button" class="btn btn-sm is-active" id="tool-orbit" title="Left-drag to orbit">Orbit</button>
+          <button type="button" class="btn btn-sm" id="tool-pan" title="Left-drag to pan freely">Pan</button>
+          <div class="hud-pill">
+            <span class="hud-dot"></span>
+            <span>Double-click mesh to focus · Right/Mid-drag pan · WASD move</span>
+          </div>
+        </div>
+        <div class="hud-pill" id="angle-readout">Yaw 0° · Pitch 0°</div>
+      </div>
+
+      <div class="viewport-hud-bottom" role="toolbar" aria-label="Camera and snapshot controls">
+        <button type="button" class="btn btn-sm" id="view-front">Front</button>
+        <button type="button" class="btn btn-sm" id="view-back">Back</button>
+        <button type="button" class="btn btn-sm" id="view-angle">3/4 Hero</button>
+        <button type="button" class="btn btn-sm" id="view-detail">Clasp Detail</button>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <button type="button" class="btn btn-sm" id="hud-swap-sides" title="Swap Front and Back designs">Swap A ⇄ B</button>
+        <button type="button" class="btn btn-sm is-active" id="toggle-spin" title="Toggle Auto-Spin (Space)">Auto-Spin: On</button>
+        <button type="button" class="btn btn-sm" id="reset-cam" title="Reset Camera (R)">Reset</button>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-snapshot">Snapshot PNG</button>
+        <button type="button" class="btn btn-sm" id="btn-snapshot-alpha" title="Export mockup with transparent background">Transparent PNG</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/GLTFLoader.js"></script>
+  <script src="assets/lanyard_32x075.glb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
