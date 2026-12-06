@@ -1233,9 +1233,12 @@
 
     const spec = LANYARD_WIDTH_SPECS[state.lanyardWidth] || LANYARD_WIDTH_SPECS['075'];
     const parseEmbedded = () => {
-      if (window.EMBEDDED_LANYARD_GLB) {
-        const buf = base64ToArrayBuffer(window.EMBEDDED_LANYARD_GLB);
-        gltfLoader.parse(buf, '', (gltf) => mountGltf(gltf, 'lanyard_32x075.glb', 'lanyard'));
+      const b64 =
+        (window.EMBEDDED_LANYARD_GLBS && window.EMBEDDED_LANYARD_GLBS[state.lanyardWidth]) ||
+        window.EMBEDDED_LANYARD_GLB;
+      if (b64) {
+        const buf = base64ToArrayBuffer(b64);
+        gltfLoader.parse(buf, '', (gltf) => mountGltf(gltf, spec.file, 'lanyard'));
       }
     };
 
